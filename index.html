@@ -1,812 +1,524 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UniSpace | فضاؤك الجامعي</title>
-<style>
-:root{
-  --purple:#7046a8;
-  --purple-dark:#553086;
-  --pink:#e88ab8;
-  --plum:#9b4d96;
-  --pale:#f8eff8;
-  --ink:#30243a;
-  --muted:#6b5b70;
-  --border:#ead8ee;
-  --white:#fff;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:rgba(112,70,168,.18)}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  font-family:Tahoma,Arial,sans-serif;
-  background:#fcf9fd;
-  color:var(--ink);
-  line-height:1.8;
-  overflow-x:hidden;
-}
-header{
-  background:linear-gradient(120deg,#7046a8,#b66ab0,#e88ab8);
-  color:var(--white);
-  padding:28px 18px;
-  text-align:center;
-}
-header h1{font-size:2rem;margin:6px 0}
-header p{margin:5px 0}
-nav{
-  display:flex;
-  gap:8px;
-  justify-content:center;
-  flex-wrap:wrap;
-  padding:12px;
-  background:var(--white);
-  position:sticky;
-  top:0;
-  box-shadow:0 2px 10px #0001;
-  z-index:20;
-}
-nav a{
-  color:var(--purple);
-  text-decoration:none;
-  font-weight:bold;
-  padding:7px 12px;
-  border-radius:20px;
-  transition:background .2s ease,color .2s ease;
-}
-nav a:hover,nav a:focus-visible{background:var(--pale);color:var(--purple-dark);outline:none}
-main{max-width:1050px;margin:auto;padding:18px}
-section{
-  background:var(--white);
-  margin:18px 0;
-  padding:22px;
-  border-radius:18px;
-  box-shadow:0 4px 18px #55336612;
-  scroll-margin-top:76px;
-}
-h2{color:var(--purple);margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.tile{
-  background:var(--pale);
-  border:1px solid var(--border);
-  padding:16px;
-  border-radius:14px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:8px;
-}
-.tile h3{margin:0 0 6px;color:var(--purple)}
-.tile a,.link{color:#7b3c91;font-weight:bold;text-underline-offset:3px}
-.faculty-btn{
-  width:100%;
-  text-align:right;
-  background:var(--pale);
-  color:var(--ink);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:16px;
-  min-height:74px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:8px;
-  cursor:pointer;
-  touch-action:manipulation;
-  transition:transform .15s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease;
-}
-.faculty-btn:hover,.faculty-btn:focus-visible{
-  background:#f4e5f6;
-  border-color:var(--purple);
-  box-shadow:0 4px 14px #7046a81c;
-  transform:translateY(-2px);
-  outline:none;
-}
-.faculty-title{font-weight:bold;color:var(--purple);font-size:1rem;line-height:1.5}
-.faculty-cta{font-size:.86rem;color:var(--plum);font-weight:bold}
-button{
-  border:0;
-  border-radius:10px;
-  background:var(--purple);
-  color:var(--white);
-  padding:10px 15px;
-  font-size:1rem;
-  font-family:inherit;
-  cursor:pointer;
-  touch-action:manipulation;
-  transition:background .2s ease,opacity .2s ease;
-}
-button:hover,button:focus-visible{background:var(--purple-dark);outline:none}
-button.secondary{background:#efe3f4;color:var(--purple-dark);border:1px solid #d5bce0}
-button.secondary:hover,button.secondary:focus-visible{background:#e3cfe9}
-button.danger{background:#9b3668;color:var(--white)}
-button.danger:hover,button.danger:focus-visible{background:#7d2852}
-button.small-btn{padding:6px 10px;font-size:.85rem;border-radius:8px}
-input,textarea,select{
-  width:100%;
-  padding:11px;
-  border:1px solid #d9c8df;
-  border-radius:10px;
-  margin:6px 0 12px;
-  font:inherit;
-  background:var(--white);
-  color:var(--ink);
-}
-input:focus,textarea:focus,select:focus{outline:2px solid #c69ad8;border-color:var(--purple)}
-.small{font-size:.9rem;color:var(--muted)}
-.pill{
-  display:inline-block;
-  background:#f9ddeb;
-  color:#713d78;
-  padding:3px 12px;
-  border-radius:30px;
-  font-weight:bold;
-  font-size:.9rem;
-}
-footer{
-  text-align:center;
-  background:#352541;
-  color:var(--white);
-  padding:22px 16px;
-  margin-top:30px;
-}
-.task-row{display:flex;gap:8px;align-items:center}
-.task-row input{margin:0;flex:1}
-.task{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  background:#fbf6fc;
-  border:1px solid #ebd9f0;
-  padding:9px 10px;
-  border-radius:9px;
-  margin:7px 0;
-}
-.task-left{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
-.task input[type="checkbox"]{width:18px;height:18px;margin:0;accent-color:var(--purple);cursor:pointer}
-.task-text{word-break:break-word}
-.task-done{text-decoration:line-through;color:var(--muted)}
-.status-msg{min-height:24px;font-weight:bold;color:var(--purple-dark)}
-.btn-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-
-/* Modal / Dialog */
-.modal-backdrop{
-  position:fixed;
-  inset:0;
-  background:rgba(36,19,48,.62);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:16px;
-  z-index:100;
-  overflow-y:auto;
-}
-.modal-backdrop.open{display:flex}
-.modal-card{
-  width:100%;
-  max-width:620px;
-  max-height:88vh;
-  overflow-y:auto;
-  background:var(--white);
-  border-radius:20px;
-  padding:22px;
-  box-shadow:0 16px 42px rgba(32,14,46,.35);
-  border:1px solid var(--border);
-}
-.modal-header{
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:12px;
-  border-bottom:1px solid #f0e3f4;
-  padding-bottom:12px;
-  margin-bottom:14px;
-}
-.modal-header h3{margin:0;color:var(--purple);font-size:1.2rem}
-.modal-body ul{margin:8px 0 14px;padding-right:20px}
-.modal-body li{margin-bottom:6px}
-.url-box{
-  background:var(--pale);
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:10px 12px;
-  direction:ltr;
-  text-align:left;
-  font-family:monospace;
-  font-size:.9rem;
-  word-break:break-all;
-  color:var(--ink);
-  margin:10px 0;
-}
-.warning-box{
-  background:#fdf0f7;
-  border:1px solid #efb8d4;
-  color:#742855;
-  padding:12px 14px;
-  border-radius:12px;
-  margin-bottom:12px;
-}
-.modal-footer{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  justify-content:flex-start;
-  margin-top:18px;
-  padding-top:12px;
-  border-top:1px solid #f0e3f4;
-}
-@media (max-width:600px){
-  header h1{font-size:1.6rem}
-  section{padding:16px}
-  .modal-card{padding:18px}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniSpace | فضاؤك الجامعي</title>
+  <style>
+    :root {
+      --plum: #7046a8;
+      --plum-dark: #553086;
+      --rose: #e0588b;
+      --plum-soft: #f5effb;
+      --rose-soft: #fff2f6;
+      --ink: #29243a;
+      --muted: #6b637e;
+      --border: #e6ddef;
+      --bg: #fcf9fe;
+      --card: #ffffff;
+      --ok: #1b7f5c;
+      --warn: #9a5b13;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(112,70,168,.16); }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    header {
+      background: linear-gradient(135deg, var(--plum-dark), var(--plum) 55%, var(--rose));
+      color: #fff;
+      padding: 28px 18px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.9rem; }
+    header p { margin: 0; opacity: .95; font-size: 1rem; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    nav a {
+      color: var(--plum-dark);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .92rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--plum-soft);
+    }
+    main { max-width: 980px; margin: 18px auto 48px; padding: 0 14px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(85,48,134,.05);
+      scroll-margin-top: 72px;
+    }
+    h2 { margin: 0 0 12px; color: var(--plum-dark); font-size: 1.35rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fff;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 1.02rem; color: var(--plum-dark); }
+    .card p { margin: 0 0 10px; color: var(--muted); font-size: .9rem; }
+    button, .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: .9rem;
+      cursor: pointer;
+      background: var(--plum);
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button.secondary { background: var(--plum-soft); color: var(--plum-dark); }
+    button.rose { background: var(--rose); color: #fff; }
+    input, textarea, select {
+      width: 100%;
+      font-family: inherit;
+      font-size: .95rem;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .list { list-style: none; padding: 0; margin: 10px 0 0; }
+    .list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 6px;
+      background: var(--bg);
+    }
+    .status { font-size: .88rem; margin-top: 8px; color: var(--ok); font-weight: 600; }
+    .diag-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--plum-soft);
+      border: 1px solid var(--border);
+      font-size: .9rem;
+      white-space: pre-wrap;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 16, 40, .55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.25);
+    }
+    footer {
+      text-align: center;
+      padding: 18px 12px;
+      background: var(--plum-dark);
+      color: #fff;
+      font-size: .92rem;
+    }
+  </style>
 </head>
 <body>
-<header>
-  <span class="pill">منصة طلابية مستقلة</span>
-  <h1>UniSpace – فضاؤك الجامعي</h1>
-  <p>فضاء رقمي يجمع خدمات ومعلومات تساعد الطالب الجامعي</p>
-  <p>جامعة محمد بوضياف – المسيلة</p>
-</header>
+  <header>
+    <h1>UniSpace – فضاؤك الجامعي</h1>
+    <p>مبادرة طلابية مستقلة لخدمة طلبة جامعة محمد بوضياف – المسيلة</p>
+  </header>
 
-<nav aria-label="التنقل الرئيسي">
-  <a href="#home">الرئيسية</a>
-  <a href="#services">الخدمات</a>
-  <a href="#faculties">الكليات</a>
-  <a href="#library">المكتبة</a>
-  <a href="#tools">أدوات الطالب</a>
-  <a href="#about">عن المنصة</a>
-</nav>
+  <nav>
+    <a href="#services">الخدمات</a>
+    <a href="#faculties">الكليات</a>
+    <a href="#library">المكتبة</a>
+    <a href="#tools">أدوات الطالب</a>
+    <a href="#about">عن المنصة</a>
+  </nav>
 
-<main>
-  <section id="home">
-    <h2>مرحباً بك في فضاؤك الجامعي 🌸</h2>
-    <p>UniSpace مبادرة طلابية تهدف إلى تسهيل وصول الطلبة إلى الروابط الجامعية والخدمات الرقمية، وتنظيم الدراسة والوصول إلى مصادر المعرفة في مكان واحد.</p>
-    <div class="grid">
-      <div class="tile"><h3>سهولة الوصول</h3><p>روابط الخدمات الجامعية في مكان واحد.</p></div>
-      <div class="tile"><h3>تنظيم الدراسة</h3><p>أدوات بسيطة لمتابعة المهام والملاحظات.</p></div>
-      <div class="tile"><h3>لكل الطلبة</h3><p>محتوى عام يخدم مختلف التخصصات والكليات.</p></div>
-    </div>
-  </section>
-
-  <section id="services">
-    <h2>الخدمات والروابط الجامعية</h2>
-    <div class="grid">
-      <div class="tile">
-        <div>
-          <h3>فضاء الطالب DWS</h3>
-          <p>للوصول إلى الخدمات الرقمية للطالب.</p>
-        </div>
-        <a href="https://num.univ-msila.dz/DWE/public/login" target="_blank" rel="noopener noreferrer">فتح فضاء الطالب</a>
-      </div>
-
-      <div class="tile">
-        <div>
+  <main>
+    <section id="services">
+      <h2>الخدمات الجامعية</h2>
+      <div class="grid">
+        <div class="card">
           <h3>منصة Moodle</h3>
-          <p>متابعة الدروس والأنشطة التعليمية.</p>
+          <p>الوصول إلى الدروس والمنصات التعليمية الرقمية.</p>
+          <button type="button" onclick="openMoodleModal('https://moodle.univ-msila.dz/')">فتح تنبيه Moodle</button>
         </div>
-        <button type="button" onclick="openMoodleModal()">فتح Moodle</button>
+        <div class="card">
+          <h3>PROGRES</h3>
+          <p>متابعة التسجيلات والخدمات الرقمية للطالب.</p>
+          <a class="btn secondary" href="https://progres.mesrs.dz/" target="_blank" rel="noopener">زيارة PROGRES</a>
+        </div>
+        <div class="card">
+          <h3>الخدمات الجامعية</h3>
+          <p>روابط إرشادية سريعة للطلبة الجدد والقدامى.</p>
+          <button type="button" class="secondary" onclick="openInfoModal('الخدمات الجامعية', 'تُعرض هنا الروابط الإرشادية المتاحة للطلبة دون تخزين بيانات شخصية على المنصة.')">تفاصيل</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="faculties">
+      <h2>الكليات والمعاهد (9)</h2>
+      <div class="grid" id="facultiesGrid"></div>
+    </section>
+
+    <section id="library">
+      <h2>المكتبة والملخصات</h2>
+      <p>نقطة وصول تنظيمية للمراجع والملفات الدراسية الخاصة بالطلبة.</p>
+    </section>
+
+    <section id="tools">
+      <h2>أدوات الطالب</h2>
+
+      <div class="card" style="margin-bottom:14px;">
+        <h3>منظّم المهام</h3>
+        <div class="row">
+          <input id="taskInput" type="text" placeholder="أضيفي مهمة دراسية..." />
+          <button type="button" onclick="addTask()">إضافة</button>
+        </div>
+        <ul class="list" id="taskList"></ul>
       </div>
 
-      <div class="tile">
-        <div>
-          <h3>بوابة PROGRES</h3>
-          <p>الخدمات الجامعية الرقمية.</p>
-          <a href="https://progres.mesrs.dz/webetu/" target="_blank" rel="noopener noreferrer">فتح بوابة PROGRES</a>
+      <div class="card" style="margin-bottom:14px;">
+        <h3>حاسبة معدل بسيط</h3>
+        <div class="row">
+          <input id="gradeInput" type="number" step="0.01" min="0" max="20" placeholder="العلامة (0 - 20)" />
+          <input id="coefInput" type="number" step="1" min="1" max="10" placeholder="المعامل" />
+          <button type="button" onclick="addGrade()">إضافة مادة</button>
         </div>
-        <p class="small">إذا لم تفتح صفحة الدخول المباشرة، جرّب <a href="https://progres.mesrs.dz/webetu" target="_blank" rel="noopener noreferrer">الرابط الرئيسي للبوابة</a>.</p>
+        <ul class="list" id="gradeList"></ul>
+        <div class="status" id="gpaResult">المعدل التقديري: —</div>
       </div>
 
-      <div class="tile">
-        <div>
-          <h3>المكتبة الرقمية</h3>
-          <p>البحث عن الكتب والمراجع الرقمية.</p>
+      <div class="card">
+        <h3>ملاحظاتي</h3>
+        <textarea id="notesArea" rows="4" placeholder="اكتبي ملاحظاتك الدراسية هنا..."></textarea>
+        <div class="row">
+          <button type="button" onclick="saveNotes()">حفظ الملاحظات على هذا الجهاز</button>
+          <button type="button" class="secondary" onclick="exportBackup()">نسخ احتياطي</button>
+          <button type="button" class="secondary" onclick="toggleRestoreBox()">استعادة نصية</button>
+          <button type="button" class="rose" onclick="clearNotice()">مسح التنبيه</button>
         </div>
-        <a href="https://udl.opu.dz/login" target="_blank" rel="noopener noreferrer">فتح المكتبة</a>
-      </div>
-
-      <div class="tile">
-        <div>
-          <h3>الموقع الرسمي للجامعة</h3>
-          <p>الأخبار والإعلانات الرسمية.</p>
-        </div>
-        <a href="https://www.univ-msila.dz/site/" target="_blank" rel="noopener noreferrer">زيارة الموقع</a>
-      </div>
-
-      <div class="tile">
-        <div>
-          <h3>الشباك الرقمي</h3>
-          <p>البريد المنشور للخدمات الرقمية.</p>
-        </div>
-        <a href="mailto:Digital.services@univ-msila.dz">إرسال بريد إلكتروني</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="faculties">
-    <h2>الكليات والمعاهد</h2>
-    <p>اضغط على أي كلية أو معهد لفتح نافذة معلوماتها والخدمات الجامعية المرتبطة بها.</p>
-    <div id="facultiesGrid" class="grid"></div>
-    <p class="small">ملاحظة: التسمية والتنظيم الإداري قد يتغيران؛ يُرجى الرجوع إلى الموقع الرسمي للجامعة للتأكد من المعلومات المحيّنة.</p>
-  </section>
-
-  <section id="library">
-    <h2>المكتبة المعرفية</h2>
-    <p>مساحة مخصصة لتنظيم مصادر ومراجع الطلبة حسب المجالات. يمكن إضافة ملفات المحاضرات والملخصات بعد التأكد من حقوق نشرها وصحتها.</p>
-    <div class="grid">
-      <div class="tile"><h3>علوم الاقتصاد</h3><p>مفاهيم ومراجع اقتصادية.</p></div>
-      <div class="tile"><h3>علوم التسيير</h3><p>الإدارة، التنظيم، الموارد البشرية.</p></div>
-      <div class="tile"><h3>العلوم التجارية</h3><p>التسويق، التجارة، المحاسبة.</p></div>
-      <div class="tile"><h3>القانون والعلوم السياسية</h3><p>مصادر قانونية ومعارف عامة.</p></div>
-      <div class="tile"><h3>العلوم والتكنولوجيا</h3><p>محتوى علمي وتقني.</p></div>
-      <div class="tile"><h3>اللغات والعلوم الإنسانية</h3><p>مصادر لغوية وإنسانية.</p></div>
-    </div>
-    <p class="small">هذا القسم تصنيفي حالياً ولا يحتوي على ملفات دروس مرفوعة بعد.</p>
-  </section>
-
-  <section id="tools">
-    <h2>أدوات الطالب</h2>
-    <div class="grid">
-      <div class="tile">
-        <div>
-          <h3>منظّم المهام</h3>
-          <div class="task-row">
-            <input id="taskInput" type="text" placeholder="اكتب مهمة دراسية" onkeydown="if(event.key==='Enter')addTask()">
-            <button type="button" onclick="addTask()">إضافة</button>
+        <div class="status" id="toolStatus"></div>
+        <div id="restoreBox" style="display:none; margin-top:10px;">
+          <textarea id="backupText" rows="5" placeholder="الصقي هنا نص النسخة الاحتياطية JSON..."></textarea>
+          <div class="row">
+            <button type="button" onclick="importBackup()">تطبيق الاستعادة</button>
           </div>
-          <div id="tasks"></div>
-        </div>
-        <p class="small">يتم حفظ المهام محلياً على هذا الجهاز تلقائياً.</p>
-      </div>
-
-      <div class="tile">
-        <div>
-          <h3>حاسبة المعدل</h3>
-          <label for="m1">العلامة الأولى</label>
-          <input id="m1" type="number" min="0" max="20" step=".01">
-          <label for="m2">العلامة الثانية</label>
-          <input id="m2" type="number" min="0" max="20" step=".01">
-          <button type="button" onclick="calcAvg()">احسب المعدل البسيط</button>
-          <p id="avgResult" class="status-msg"></p>
-        </div>
-        <p class="small">الحساب متوسط بسيط فقط، ولا يعوّض طريقة حساب المعدل الرسمية بالمعاملات.</p>
-      </div>
-
-      <div class="tile">
-        <div>
-          <h3>ملاحظاتي</h3>
-          <textarea id="notes" rows="5" placeholder="دوّن ملاحظاتك هنا..."></textarea>
-          <div class="btn-group">
-            <button type="button" onclick="saveNotes()">حفظ الملاحظات على هذا الجهاز</button>
-            <button type="button" class="secondary small-btn" onclick="clearNotesMsg()">مسح التنبيه</button>
-          </div>
-          <p id="saveMsg" class="small status-msg"></p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="about">
-    <h2>عن المنصة</h2>
-    <p><strong>UniSpace – فضاؤك الجامعي</strong> مشروع طلابي مستقل، أُعدّ لتجميع روابط مفيدة وأدوات تنظيمية للطلبة. لا تمثل المنصة الموقع الرسمي لجامعة محمد بوضياف بالمسيلة، ولا تدّعي أنها تابعة لإدارة الجامعة.</p>
-    <p>النسخة الحالية موقع ثابت؛ لا تتضمن حسابات دخول أو قاعدة بيانات مشتركة. المهام والملاحظات تُحفظ محلياً في متصفح الجهاز الذي يستعملها.</p>
-    <p class="small">للاقتراحات والتصحيحات، يرجى التواصل مع فريق إنجاز المنصة عبر القنوات التي يحددها الفريق.</p>
-  </section>
-</main>
-
-<footer>UniSpace – فضاؤك الجامعي | إنجاز طلابي مستقل 🌷</footer>
-
-<!-- نافذة تنبيه Moodle -->
-<div id="moodleModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="moodleModalTitle">
-  <div class="modal-card">
-    <div class="modal-header">
-      <h3 id="moodleModalTitle">تنبيه قبل الانتقال إلى Moodle</h3>
-      <button type="button" class="secondary small-btn" onclick="closeModal('moodleModal')">رجوع</button>
-    </div>
-    <div class="modal-body">
-      <div class="warning-box">
-        أنت على وشك الانتقال إلى <strong>موقع خارجي</strong> تابع لمنصة Moodle الخاصة بجامعة المسيلة.
+    <section id="about">
+      <h2>عن المنصة</h2>
+      <p>
+        <strong>UniSpace – فضاؤك الجامعي</strong> مشروع طلابي مستقل، أُعدّ لتجميع روابط مفيدة وأدوات تنظيمية للطلبة. لا تمثّل المنصة الموقع الرسمي لجامعة محمد بوضياف بالمسيلة، ولا تدّعي أنها تابعة لإدارة الجامعة.
+      </p>
+      <p>
+        النسخة الحالية موقع ثابت؛ لا تتضمّن حسابات دخول أو قاعدة بيانات مشتركة. المهام والملاحظات تُحفظ محلياً في متصفح الجهاز الذي يستعملها.
+      </p>
+      <div class="row">
+        <button type="button" onclick="runSelfDiagnostic()">فحص جاهزية المنصة محلياً</button>
       </div>
-      <p class="small">ملاحظة: توفر الخدمة أو سرعة فتحها يعتمدان على الخادم الخارجي واتصال الإنترنت لديك؛ لا تضمن المنصة عمل الخادم الخارجي.</p>
-      <div id="moodleUrlBox" class="url-box">https://elearning.univ-msila.dz/moodle/</div>
-      <p id="copyStatus" class="small status-msg"></p>
-    </div>
-    <div class="modal-footer">
-      <button type="button" onclick="continueToMoodle()">متابعة إلى Moodle</button>
-      <button type="button" class="secondary" onclick="copyMoodleUrl()">نسخ رابط Moodle</button>
-      <button type="button" class="secondary" onclick="closeModal('moodleModal')">إلغاء</button>
+      <div class="diag-box" id="diagBox" style="display:none;"></div>
+    </section>
+  </main>
+
+  <footer>UniSpace – فضاؤك الجامعي | إنجاز طلابي مستقل</footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3 id="modalTitle" style="margin-top:0; color:var(--plum-dark);"></h3>
+      <p id="modalBody" style="color:var(--muted);"></p>
+      <div class="row" id="modalActions"></div>
     </div>
   </div>
-</div>
 
-<!-- نافذة تفاصيل الكليات والمعاهد -->
-<div id="facultyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="facultyModalTitle">
-  <div class="modal-card">
-    <div class="modal-header">
-      <h3 id="facultyModalTitle">تفاصيل الكلية / المعهد</h3>
-      <button type="button" class="secondary small-btn" onclick="closeModal('facultyModal')">رجوع</button>
-    </div>
-    <div id="facultyModalBody" class="modal-body"></div>
-    <div class="modal-footer">
-      <button type="button" class="secondary" onclick="closeModal('facultyModal')">رجوع إلى الكليات</button>
-      <button type="button" onclick="openMoodleFromFaculty()">تنبيه Moodle</button>
-    </div>
-  </div>
-</div>
+  <script>
+    const FACULTIES = [
+      "كلية العلوم",
+      "كلية التكنولوجيا",
+      "كلية الرياضيات والإعلام الآلي",
+      "كلية العلوم الاقتصادية والتجارية وعلوم التسيير",
+      "كلية الحقوق والعلوم السياسية",
+      "كلية الآداب واللغات",
+      "كلية العلوم الإنسانية والاجتماعية",
+      "معهد علوم وتقنيات النشاطات البدنية والرياضية",
+      "معهد إدارة الحضارات / التسيير التقني الحضري"
+    ];
 
-<script>
-const MOODLE_URL = 'https://elearning.univ-msila.dz/moodle/';
-
-const FACULTIES = [
-  {
-    id: 'econ',
-    name: 'كلية العلوم الاقتصادية والتجارية وعلوم التسيير',
-    type: 'كلية',
-    libraryMatch: 'علوم الاقتصاد / علوم التسيير / العلوم التجارية',
-    notes: 'المعلومات التخصصية الرسمية (الأقسام، الميادين، المسارات) لم تُدرج في النسخة الأصلية للمنصة؛ يُرجى مراجعة الموقع الرسمي للجامعة للتحقق من التحديثات.',
-    services: [
-      { label: 'بوابة PROGRES', url: 'https://progres.mesrs.dz/webetu/' },
-      { label: 'فضاء الطالب DWS', url: 'https://num.univ-msila.dz/DWE/public/login' },
-      { label: 'المكتبة الرقمية', url: 'https://udl.opu.dz/login' },
-      { label: 'الموقع الرسمي للجامعة', url: 'https://www.univ-msila.dz/site/' }
-    ]
-  },
-  {
-    id: 'law',
-    name: 'كلية الحقوق والعلوم السياسية',
-    type: 'كلية',
-    libraryMatch: 'القانون والعلوم السياسية',
-    notes: 'لم تُدرج تفاصيل البرامج الرسمية في النسخة الأصلية؛ يُرجى الرجوع إلى الموقع الرسمي للجامعة للاطلاع على الإعلانات والتخصصات المعتمدة.',
-    services: [
-      { label: 'بوابة PROGRES', url: 'https://progres.mesrs.dz/webetu/' },
-      { label: 'فضاء الطالب DWS', url: 'https://num.univ-msila.dz/DWE/public/login' },
-      { label: 'المكتبة الرقمية', url: 'https://udl.opu.dz/login' },
-      { label: 'الموقع الرسمي للجامعة', url: 'https://www.univ-msila.dz/site/' }
-    ]
-  },
-  {
-    id: 'sciences',
-    name: 'كلية العلوم',
-    type: 'كلية',
-    libraryMatch: 'العلوم والتكنولوجيا',
-    notes: 'لم تُدرج تفاصيل التخصصات الرسمية في النسخة الأصلية؛ يُرجى التحقق من الموقع الرسمي للجامعة لمعرفة المستجدات الإدارية.',
-    services: [
-      { label: 'بوابة PROGRES', url: 'https://progres.mesrs.dz/webetu/' },
-      { label: 'فضاء الطالب DWS', url: 'https://num.univ-msila.dz/DWE/public/login' },
-      { label: 'المكتبة الرقمية', url: 'https://udl.opu.dz/login' },
-      { label: 'الموقع الرسمي للجامعة', url: 'https://www.univ-msila.dz/site/' }
-    ]
-  },
-  {
-    id: 'tech',
-    name: 'كلية التكنولوجيا',
-    type: 'كلية',
-    libraryMatch: 'العلوم والتكنولوجيا',
-    notes: 'لم تُدرج تفاصيل الأقسام أو المسارات الرسمية في النسخة الأصلية؛ يُرجى الرجوع إلى الموقع الرسمي للجامعة للتأكيد.',
-    services: [
-      { label: 'بوابة PROGRES', url: 'https://progres.mesrs.dz/webetu/' },
-      { label: 'فضاء الطالب DWS', url: 'https://num.univ-msila.dz/DWE/public/login' },
-      { label: 'المكتبة الرقمية', url: 'https://udl.opu.dz/login' },
-      { label: 'الموقع الرسمي للجامعة', url: 'https://www.univ-msila.dz/site/' }
-    ]
-  },
-  {
-    id: 'letters',
-    name: 'كلية الآداب واللغات',
-    type: 'كلية',
-    libraryMatch: 'اللغات والعلوم الإنسانية',
-    notes: 'لم تُدرج تفاصيل الشعب الرسمية في النسخة الأصلية؛ يُرجى مراجعة الموقع الرسمي للجامعة للتحقق من المعلومات المحيّنة.',
-    services: [
-      { label: 'بوابة PROGRES', url: 'https://progres.mesrs.dz/webetu/' },
-      { label: 'فضاء الطالب DWS', url: 'https://num.univ-msila.dz/DWE/public/login' },
-      { label: 'المكتبة الرقمية', url: 'https://udl.opu.dz/login' },
-      { label: 'الموقع الرسمي للجامعة', url: 'https://www.univ-msila.dz/site/' }
-    ]
-  },
-  {
-    id: 'humanities',
-    name: 'كلية العلوم الإنسانية والاجتماعية',
-    type: 'كلية',
-    libraryMatch: 'اللغات والعلوم الإنسانية',
-    notes: 'لم تُدرج تفاصيل التخصصات الرسمية في النسخة الأصلية؛ يُرجى الرجوع إلى الموقع الرسمي للجامعة لمعرفة المستجدات.',
-    services: [
-      { label: 'بوابة PROGRES', url: 'https://progres.mesrs.dz/webetu/' },
-      { label: 'فضاء الطالب DWS', url: 'https://num.univ-msila.dz/DWE/public/login' },
-      { label: 'المكتبة الرقمية', url: 'https://udl.opu.dz/login' },
-      { label: 'الموقع الرسمي للجامعة', url: 'https://www.univ-msila.dz/site/' }
-    ]
-  },
-  {
-    id: 'sport',
-    name: 'معهد علوم وتقنيات النشاطات البدنية والرياضية',
-    type: 'معهد',
-    libraryMatch: 'محتوى عام / مراجع جامعية حسب التخصص',
-    notes: 'لم تُدرج تفاصيل البرامج الرسمية في النسخة الأصلية؛ يُرجى مراجعة الموقع الرسمي للجامعة للتحقق من التنظيم الإداري الحالي.',
-    services: [
-      { label: 'بوابة PROGRES', url: 'https://progres.mesrs.dz/webetu/' },
-      { label: 'فضاء الطالب DWS', url: 'https://num.univ-msila.dz/DWE/public/login' },
-      { label: 'الموقع الرسمي للجامعة', url: 'https://www.univ-msila.dz/site/' }
-    ]
-  },
-  {
-    id: 'urban',
-    name: 'معهد تسيير التقنيات الحضرية',
-    type: 'معهد',
-    libraryMatch: 'محتوى عام / مراجع جامعية حسب التخصص',
-    notes: 'لم تُدرج تفاصيل البرامج الرسمية في النسخة الأصلية؛ يُرجى مراجعة الموقع الرسمي للجامعة للتحقق من التنظيم الإداري الحالي.',
-    services: [
-      { label: 'بوابة PROGRES', url: 'https://progres.mesrs.dz/webetu/' },
-      { label: 'فضاء الطالب DWS', url: 'https://num.univ-msila.dz/DWE/public/login' },
-      { label: 'الموقع الرسمي للجامعة', url: 'https://www.univ-msila.dz/site/' }
-    ]
-  },
-  {
-    id: 'math',
-    name: 'كلية الرياضيات والإعلام الآلي',
-    type: 'كلية',
-    libraryMatch: 'العلوم والتكنولوجيا',
-    notes: 'لم تُدرج تفاصيل التخصصات الرسمية في النسخة الأصلية؛ يُرجى مراجعة الموقع الرسمي للجامعة للتحقق من التحديثات.',
-    services: [
-      { label: 'بوابة PROGRES', url: 'https://progres.mesrs.dz/webetu/' },
-      { label: 'فضاء الطالب DWS', url: 'https://num.univ-msila.dz/DWE/public/login' },
-      { label: 'المكتبة الرقمية', url: 'https://udl.opu.dz/login' },
-      { label: 'الموقع الرسمي للجامعة', url: 'https://www.univ-msila.dz/site/' }
-    ]
-  }
-];
-
-let lastFocusedElement = null;
-
-function renderFaculties(){
-  const grid = document.getElementById('facultiesGrid');
-  grid.innerHTML = '';
-  FACULTIES.forEach((item, index) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'faculty-btn';
-    btn.setAttribute('aria-label', `عرض معلومات ${item.name}`);
-
-    const title = document.createElement('span');
-    title.className = 'faculty-title';
-    title.textContent = item.name;
-
-    const cta = document.createElement('span');
-    cta.className = 'faculty-cta';
-    cta.textContent = 'عرض التفاصيل والخدمات ←';
-
-    btn.append(title, cta);
-    btn.addEventListener('click', () => openFacultyModal(index));
-    grid.appendChild(btn);
-  });
-}
-
-function openModal(id){
-  lastFocusedElement = document.activeElement;
-  const modal = document.getElementById(id);
-  modal.classList.add('open');
-  const closeBtn = modal.querySelector('button');
-  if(closeBtn) closeBtn.focus();
-}
-
-function closeModal(id){
-  const modal = document.getElementById(id);
-  modal.classList.remove('open');
-  if(lastFocusedElement && typeof lastFocusedElement.focus === 'function'){
-    lastFocusedElement.focus();
-  }
-}
-
-function openFacultyModal(index){
-  const item = FACULTIES[index];
-  if(!item) return;
-  document.getElementById('facultyModalTitle').textContent = item.name;
-  const body = document.getElementById('facultyModalBody');
-  body.innerHTML = '';
-
-  const pType = document.createElement('p');
-  pType.innerHTML = `<strong>التصنيف:</strong> ${item.type} — جامعة محمد بوضياف بالمسيلة`;
-
-  const pLib = document.createElement('p');
-  pLib.innerHTML = `<strong>التصنيف المقابل في المكتبة المعرفية:</strong> ${item.libraryMatch}`;
-
-  const pNotes = document.createElement('p');
-  pNotes.className = 'small';
-  pNotes.textContent = item.notes;
-
-  const hServices = document.createElement('p');
-  hServices.innerHTML = '<strong>الخدمات الجامعية المرتبطة:</strong>';
-
-  const ul = document.createElement('ul');
-  item.services.forEach(srv => {
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = srv.url;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = srv.label;
-    li.appendChild(a);
-    ul.appendChild(li);
-  });
-
-  const liMoodle = document.createElement('li');
-  const btnMoodle = document.createElement('button');
-  btnMoodle.type = 'button';
-  btnMoodle.className = 'secondary small-btn';
-  btnMoodle.textContent = 'فتح منصة Moodle (عبر نافذة التنبيه)';
-  btnMoodle.onclick = () => {
-    closeModal('facultyModal');
-    openMoodleModal();
-  };
-  liMoodle.appendChild(btnMoodle);
-  ul.appendChild(liMoodle);
-
-  body.append(pType, pLib, pNotes, hServices, ul);
-  openModal('facultyModal');
-}
-
-function openMoodleModal(){
-  document.getElementById('moodleUrlBox').textContent = MOODLE_URL;
-  document.getElementById('copyStatus').textContent = '';
-  openModal('moodleModal');
-}
-
-function openMoodleFromFaculty(){
-  closeModal('facultyModal');
-  openMoodleModal();
-}
-
-function continueToMoodle(){
-  window.open(MOODLE_URL, '_blank', 'noopener,noreferrer');
-  closeModal('moodleModal');
-}
-
-function copyMoodleUrl(){
-  const status = document.getElementById('copyStatus');
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(MOODLE_URL).then(() => {
-      status.textContent = 'تم نسخ رابط Moodle.';
-    }).catch(() => fallbackCopy(status));
-  }else{
-    fallbackCopy(status);
-  }
-}
-
-function fallbackCopy(status){
-  const temp = document.createElement('textarea');
-  temp.value = MOODLE_URL;
-  temp.setAttribute('readonly', '');
-  temp.style.position = 'absolute';
-  temp.style.left = '-9999px';
-  document.body.appendChild(temp);
-  temp.select();
-  try{
-    document.execCommand('copy');
-    status.textContent = 'تم نسخ رابط Moodle.';
-  }catch(e){
-    status.textContent = 'تعذّر النسخ التلقائي؛ يمكنك نسخ الرابط يدوياً من المربع أعلاه.';
-  }
-  document.body.removeChild(temp);
-}
-
-/* قائمة المهام مع حفظ محلي */
-const TASKS_KEY = 'unispace_tasks_v1';
-
-function loadTasks(){
-  try{
-    const raw = localStorage.getItem(TASKS_KEY);
-    return raw ? JSON.parse(raw) : [];
-  }catch(e){
-    return [];
-  }
-}
-
-function saveTasks(list){
-  try{
-    localStorage.setItem(TASKS_KEY, JSON.stringify(list));
-  }catch(e){}
-}
-
-function renderTasks(){
-  const list = loadTasks();
-  const container = document.getElementById('tasks');
-  container.innerHTML = '';
-  list.forEach((task, idx) => {
-    const row = document.createElement('div');
-    row.className = 'task';
-
-    const left = document.createElement('div');
-    left.className = 'task-left';
-
-    const cb = document.createElement('input');
-    cb.type = 'checkbox';
-    cb.checked = Boolean(task.done);
-    cb.setAttribute('aria-label', `إنجاز المهمة: ${task.text}`);
-    cb.onchange = () => {
-      const current = loadTasks();
-      if(current[idx]){
-        current[idx].done = cb.checked;
-        saveTasks(current);
-        renderTasks();
+    const memoryFallback = {};
+    const safeStorage = {
+      available: false,
+      get(key) {
+        try {
+          const v = window.localStorage.getItem(key);
+          this.available = true;
+          return v;
+        } catch (_) {
+          return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
+        }
+      },
+      set(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+          this.available = true;
+          return true;
+        } catch (_) {
+          memoryFallback[key] = String(value);
+          return false;
+        }
       }
     };
 
-    const span = document.createElement('span');
-    span.className = 'task-text' + (task.done ? ' task-done' : '');
-    span.textContent = task.text;
-
-    left.append(cb, span);
-
-    const del = document.createElement('button');
-    del.type = 'button';
-    del.className = 'danger small-btn';
-    del.textContent = 'حذف';
-    del.setAttribute('aria-label', `حذف المهمة: ${task.text}`);
-    del.onclick = () => {
-      const current = loadTasks().filter((_, i) => i !== idx);
-      saveTasks(current);
-      renderTasks();
+    const KEYS = {
+      tasks: "unispace_tasks_v1",
+      grades: "unispace_grades_v1",
+      notes: "unispace_notes_v1"
     };
 
-    row.append(left, del);
-    container.appendChild(row);
-  });
-}
+    function loadJson(key, fallback) {
+      const raw = safeStorage.get(key);
+      if (!raw) return fallback;
+      try { return JSON.parse(raw); } catch (_) { return fallback; }
+    }
 
-function addTask(){
-  const input = document.getElementById('taskInput');
-  const text = input.value.trim();
-  if(!text) return;
-  const list = loadTasks();
-  list.push({ text, done: false });
-  saveTasks(list);
-  input.value = '';
-  renderTasks();
-}
+    let tasks = loadJson(KEYS.tasks, []);
+    let grades = loadJson(KEYS.grades, []);
 
-/* حاسبة المعدل البسيط */
-function calcAvg(){
-  const rawA = document.getElementById('m1').value;
-  const rawB = document.getElementById('m2').value;
-  const a = Number(rawA);
-  const b = Number(rawB);
-  const out = document.getElementById('avgResult');
-  if(rawA === '' || rawB === '' || Number.isNaN(a) || Number.isNaN(b) || a < 0 || a > 20 || b < 0 || b > 20){
-    out.textContent = 'أدخل علامتين بين 0 و20';
-    return;
-  }
-  out.textContent = 'المعدل البسيط: ' + ((a + b) / 2).toFixed(2) + ' / 20';
-}
+    function renderFaculties() {
+      const grid = document.getElementById("facultiesGrid");
+      grid.innerHTML = FACULTIES.map((name, i) => `
+        <div class="card">
+          <h3>${i + 1}. ${name}</h3>
+          <p>بطاقة تعريفية ضمن دليل الكليات والمعاهد.</p>
+          <button type="button" class="secondary" onclick="openInfoModal('${name.replace(/'/g, "\\'")}', 'معلومة تعريفية محلية ضمن النسخة الثابتة للمنصة.')">عرض التفاصيل</button>
+        </div>
+      `).join("");
+    }
 
-/* الملاحظات المحلية */
-function saveNotes(){
-  const val = document.getElementById('notes').value;
-  localStorage.setItem('unispace_notes', val);
-  document.getElementById('saveMsg').textContent = 'تم حفظ الملاحظات على هذا الجهاز.';
-}
+    function renderTasks() {
+      const list = document.getElementById("taskList");
+      list.innerHTML = tasks.map((t, idx) => `
+        <li>
+          <span>${escapeHtml(t)}</span>
+          <button type="button" class="secondary" onclick="removeTask(${idx})">حذف</button>
+        </li>
+      `).join("");
+    }
 
-function clearNotesMsg(){
-  document.getElementById('saveMsg').textContent = '';
-}
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const val = input.value.trim();
+      if (!val) return;
+      tasks.push(val);
+      safeStorage.set(KEYS.tasks, JSON.stringify(tasks));
+      input.value = "";
+      renderTasks();
+      setStatus("تمت إضافة المهمة.");
+    }
 
-document.addEventListener('keydown', (e) => {
-  if(e.key === 'Escape'){
-    ['moodleModal', 'facultyModal'].forEach(id => {
-      if(document.getElementById(id).classList.contains('open')) closeModal(id);
-    });
-  }
-});
+    function removeTask(idx) {
+      tasks.splice(idx, 1);
+      safeStorage.set(KEYS.tasks, JSON.stringify(tasks));
+      renderTasks();
+    }
 
-['moodleModal', 'facultyModal'].forEach(id => {
-  document.getElementById(id).addEventListener('click', (e) => {
-    if(e.target.id === id) closeModal(id);
-  });
-});
+    function renderGrades() {
+      const list = document.getElementById("gradeList");
+      list.innerHTML = grades.map((g, idx) => `
+        <li>
+          <span>العلامة: ${g.grade} — المعامل: ${g.coef}</span>
+          <button type="button" class="secondary" onclick="removeGrade(${idx})">حذف</button>
+        </li>
+      `).join("");
+      const totalCoef = grades.reduce((s, g) => s + g.coef, 0);
+      const totalWeighted = grades.reduce((s, g) => s + g.grade * g.coef, 0);
+      const gpaEl = document.getElementById("gpaResult");
+      gpaEl.textContent = totalCoef
+        ? `المعدل التقديري: ${(totalWeighted / totalCoef).toFixed(2)} / 20`
+        : "المعدل التقديري: —";
+    }
 
-renderFaculties();
-renderTasks();
-document.getElementById('notes').value = localStorage.getItem('unispace_notes') || '';
-</script>
+    function addGrade() {
+      const g = parseFloat(document.getElementById("gradeInput").value);
+      const c = parseFloat(document.getElementById("coefInput").value);
+      if (Number.isNaN(g) || Number.isNaN(c) || c <= 0) return;
+      grades.push({ grade: g, coef: c });
+      safeStorage.set(KEYS.grades, JSON.stringify(grades));
+      document.getElementById("gradeInput").value = "";
+      document.getElementById("coefInput").value = "";
+      renderGrades();
+    }
+
+    function removeGrade(idx) {
+      grades.splice(idx, 1);
+      safeStorage.set(KEYS.grades, JSON.stringify(grades));
+      renderGrades();
+    }
+
+    function saveNotes() {
+      const notes = document.getElementById("notesArea").value;
+      const persisted = safeStorage.set(KEYS.notes, notes);
+      setStatus(persisted ? "تم حفظ الملاحظات محلياً." : "تم الحفظ في الذاكرة المؤقتة فقط (localStorage غير متاح).");
+    }
+
+    function clearNotice() {
+      setStatus("تم مسح التنبيه.");
+    }
+
+    function setStatus(msg) {
+      document.getElementById("toolStatus").textContent = msg;
+    }
+
+    function exportBackup() {
+      const payload = JSON.stringify({
+        exportedAt: new Date().toISOString(),
+        tasks,
+        grades,
+        notes: document.getElementById("notesArea").value
+      }, null, 2);
+      const box = document.getElementById("restoreBox");
+      box.style.display = "block";
+      document.getElementById("backupText").value = payload;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload).catch(() => {});
+      }
+      setStatus("تم تجهيز النسخة الاحتياطية النصية.");
+    }
+
+    function toggleRestoreBox() {
+      const box = document.getElementById("restoreBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function importBackup() {
+      try {
+        const data = JSON.parse(document.getElementById("backupText").value);
+        tasks = Array.isArray(data.tasks) ? data.tasks : [];
+        grades = Array.isArray(data.grades) ? data.grades : [];
+        const notes = typeof data.notes === "string" ? data.notes : "";
+        safeStorage.set(KEYS.tasks, JSON.stringify(tasks));
+        safeStorage.set(KEYS.grades, JSON.stringify(grades));
+        safeStorage.set(KEYS.notes, notes);
+        document.getElementById("notesArea").value = notes;
+        renderTasks();
+        renderGrades();
+        setStatus("تمت استعادة البيانات بنجاح.");
+      } catch (_) {
+        setStatus("صيغة النسخة الاحتياطية غير صالحة.");
+      }
+    }
+
+    function openMoodleModal(url) {
+      openInfoModal("تنبيه الخروج إلى Moodle", `سيتم فتح الرابط الخارجي: ${url}`, [
+        { label: "نسخ الرابط", action: () => { if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {}); setStatus("تم نسخ رابط Moodle."); } },
+        { label: "متابعة", href: url }
+      ]);
+    }
+
+    function openInfoModal(title, body, extraActions = []) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").textContent = body;
+      const actions = document.getElementById("modalActions");
+      actions.innerHTML = "";
+      extraActions.forEach(a => {
+        if (a.href) {
+          const link = document.createElement("a");
+          link.className = "btn";
+          link.href = a.href;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = a.label;
+          actions.appendChild(link);
+        } else {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "secondary";
+          btn.textContent = a.label;
+          btn.onclick = a.action;
+          actions.appendChild(btn);
+        }
+      });
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.textContent = "إغلاق";
+      closeBtn.onclick = () => document.getElementById("modalBackdrop").classList.remove("open");
+      actions.appendChild(closeBtn);
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal(e) {
+      if (e.target.id === "modalBackdrop") {
+        e.currentTarget.classList.remove("open");
+      }
+    }
+
+    function runSelfDiagnostic() {
+      safeStorage.get("__diag_probe__");
+      const diag = document.getElementById("diagBox");
+      diag.style.display = "block";
+      diag.textContent = [
+        `الكليات المسجلة: ${FACULTIES.length} / 9`,
+        `حالة التخزين: ${safeStorage.available ? "localStorage نشط" : "غلاف الذاكرة الاحتياطية نشط"}`,
+        `عدد المهام المحفوظة: ${tasks.length}`,
+        `عدد المواد في الحاسبة: ${grades.length}`,
+        `الاتجاه: ${document.documentElement.dir}`
+      ].join("\n");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("notesArea").value = safeStorage.get(KEYS.notes) || "";
+    renderFaculties();
+    renderTasks();
+    renderGrades();
+  </script>
 </body>
 </html>
