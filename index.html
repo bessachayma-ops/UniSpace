@@ -17,7 +17,6 @@
       --bg: #fcf9fe;
       --card: #ffffff;
       --ok: #1b7f5c;
-      --warn: #9a5b13;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(112,70,168,.16); }
     html { scroll-behavior: smooth; }
@@ -100,7 +99,7 @@
     }
     button.secondary, .btn.secondary { background: var(--plum-soft); color: var(--plum-dark); }
     button.rose { background: var(--rose); color: #fff; }
-    input, textarea, select {
+    input, textarea {
       width: 100%;
       font-family: inherit;
       font-size: .95rem;
@@ -214,7 +213,53 @@
 
     <section id="faculties">
       <h2>الكليات والمعاهد (9)</h2>
-      <div class="grid" id="facultiesGrid"></div>
+      <div class="grid" id="facultiesGrid">
+        <div class="card faculty-card">
+          <h3>1. كلية العلوم</h3>
+          <p>تخصصات العلوم الطبيعية، الفيزياء، الكيمياء، وعلوم الحياة.</p>
+          <button type="button" class="secondary" onclick="openInfoModal('كلية العلوم', 'تضم أقسام علوم المادة، علوم الطبيعة والحياة، وتوفر تكويناً أكاديمياً في الليسانس والماستر والدكتوراه.')">عرض التفاصيل</button>
+        </div>
+        <div class="card faculty-card">
+          <h3>2. كلية التكنولوجيا</h3>
+          <p>الهندسة المدنية، الميكانيكية، الكهربائية، وهندسة الطرائق.</p>
+          <button type="button" class="secondary" onclick="openInfoModal('كلية التكنولوجيا', 'تشمل تخصصات الهندسة والتقنيات التطبيقية والمخبرية بجامعة محمد بوضياف – المسيلة.')">عرض التفاصيل</button>
+        </div>
+        <div class="card faculty-card">
+          <h3>3. كلية الرياضيات والإعلام الآلي</h3>
+          <p>علوم الحاسوب، الذكاء الاصطناعي، والرياضيات التطبيقية.</p>
+          <button type="button" class="secondary" onclick="openInfoModal('كلية الرياضيات والإعلام الآلي', 'تضم أقسام الإعلام الآلي والرياضيات وتكوّن الطلبة في البرمجة والأنظمة والخوارزميات.')">عرض التفاصيل</button>
+        </div>
+        <div class="card faculty-card">
+          <h3>4. كلية العلوم الاقتصادية والتجارية وعلوم التسيير</h3>
+          <p>الاقتصاد، المحاسبة، المالية، التسويق، وإدارة الأعمال.</p>
+          <button type="button" class="secondary" onclick="openInfoModal('كلية العلوم الاقتصادية والتجارية وعلوم التسيير', 'تشمل مسارات الليسانس والماستر في علوم التسيير والعلوم التجارية والاقتصادية.')">عرض التفاصيل</button>
+        </div>
+        <div class="card faculty-card">
+          <h3>5. كلية الحقوق والعلوم السياسية</h3>
+          <p>القانون العام، القانون الخاص، والعلاقات الدولية.</p>
+          <button type="button" class="secondary" onclick="openInfoModal('كلية الحقوق والعلوم السياسية', 'تهتم بالتكوين القانوني والسياسي والإداري على مستوى الجامعة.')">عرض التفاصيل</button>
+        </div>
+        <div class="card faculty-card">
+          <h3>6. كلية الآداب واللغات</h3>
+          <p>الأدب العربي، اللغة الفرنسية، الإنجليزية، والترجمة.</p>
+          <button type="button" class="secondary" onclick="openInfoModal('كلية الآداب واللغات', 'تضم أقسام اللغات الأجنبية والأدب العربي وتوفر تكويناً لغوياً وأدبياً.')">عرض التفاصيل</button>
+        </div>
+        <div class="card faculty-card">
+          <h3>7. كلية العلوم الإنسانية والاجتماعية</h3>
+          <p>علم النفس، علم الاجتماع، التاريخ، والإعلام والاتصال.</p>
+          <button type="button" class="secondary" onclick="openInfoModal('كلية العلوم الإنسانية والاجتماعية', 'تضم تخصصات الدراسات الإنسانية والاجتماعية والإعلامية والتربوية.')">عرض التفاصيل</button>
+        </div>
+        <div class="card faculty-card">
+          <h3>8. معهد علوم وتقنيات النشاطات البدنية والرياضية</h3>
+          <p>التدريب الرياضي، التربية البدنية، والإدارة الرياضية.</p>
+          <button type="button" class="secondary" onclick="openInfoModal('معهد علوم وتقنيات النشاطات البدنية والرياضية', 'يركز على التكوين النظري والتطبيقي في مجالات الرياضة والنشاط البدني.')">عرض التفاصيل</button>
+        </div>
+        <div class="card faculty-card">
+          <h3>9. معهد إدارة الحضارات / التسيير التقني الحضري</h3>
+          <p>التعمير، تسيير المدن، والهندسة الحضرية.</p>
+          <button type="button" class="secondary" onclick="openInfoModal('معهد إدارة الحضارات / التسيير التقني الحضري', 'يتخصص في التخطيط الحضري وتسيير المدن والتقنيات المرتبطة بها.')">عرض التفاصيل</button>
+        </div>
+      </div>
     </section>
 
     <section id="library">
@@ -224,18 +269,30 @@
         <div class="card">
           <h3>دليل المراجع والكتب</h3>
           <p>تنظيم الكتب الجامعية والمصادر الأكاديمية حسب التخصص.</p>
-          <button type="button" class="secondary" onclick="openInfoModal('دليل المراجع', 'يمكنك استخدام قسم الملاحظات أدناه لحفظ روابط المراجع والكتب الخاصة بمقاييسك الدراسية.')">تفاصيل</button>
+          <button type="button" class="secondary" onclick="openInfoModal('دليل المراجع', 'يمكنك استخدام نموذج الإضافة أدناه لحفظ روابط المراجع والكتب الخاصة بمقاييسك الدراسية.')">تفاصيل</button>
         </div>
         <div class="card">
           <h3>الملخصات والمحاضرات</h3>
           <p>مساحة لتجميع روابط ملفات PDF وملخصات الدروس والأعمال الموجهة.</p>
-          <button type="button" class="secondary" onclick="openInfoModal('الملخصات والمحاضرات', 'احفظي أهم المحاضرات والملخصات محلياً عبر منصة Moodle أو أدرجي روابطها في ملاحظاتك لتسهل العودة إليها.')">تفاصيل</button>
+          <button type="button" class="secondary" onclick="openInfoModal('الملخصات والمحاضرات', 'احفظي أهم المحاضرات والملخصات محلياً أو أدرجي روابطها مباشرة في القائمة أدناه لتسهل العودة إليها.')">تفاصيل</button>
         </div>
         <div class="card">
           <h3>المستودع الرقمي والمنصات</h3>
           <p>الوصول إلى المصادر الرقمية الرسمية ومذكرات التخرج.</p>
           <a class="btn secondary" href="https://www.univ-msila.dz/" target="_blank" rel="noopener">بوابة الجامعة</a>
         </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h3>إضافة ملخص أو محاضرة</h3>
+        <div class="row">
+          <input id="libTitleInput" type="text" placeholder="عنوان المحاضرة أو الملخص..." />
+          <input id="libCourseInput" type="text" placeholder="المقياس (مثال: مقدمة في الذكاء الاصطناعي)" />
+          <input id="libLinkInput" type="url" placeholder="رابط PDF أو Drive (اختياري)" />
+          <button type="button" onclick="addLibraryItem()">إضافة للمكتبة</button>
+        </div>
+        <ul class="list" id="libraryList"></ul>
+        <div class="status" id="libraryStatus"></div>
       </div>
     </section>
 
@@ -287,8 +344,16 @@
         <strong>UniSpace – فضاؤك الجامعي</strong> مشروع طلابي مستقل، أُعدّ لتجميع روابط مفيدة وأدوات تنظيمية للطلبة. لا تمثّل المنصة الموقع الرسمي لجامعة محمد بوضياف بالمسيلة، ولا تدّعي أنها تابعة لإدارة الجامعة.
       </p>
       <p>
-        النسخة الحالية موقع ثابت؛ لا تتضمّن حسابات دخول أو قاعدة بيانات مشتركة. المهام والملاحظات تُحفظ محلياً في متصفح الجهاز الذي يستعملها.
+        النسخة الحالية موقع ثابت؛ لا تتضمّن حسابات دخول أو قاعدة بيانات مشتركة. المهام والملاحظات والمكتبة تُحفظ محلياً في متصفح الجهاز الذي يستعملها.
       </p>
+
+      <div class="card" style="margin-top:14px; background:var(--rose-soft);">
+        <h3>استضافة أكاديمية — مقدمة في الذكاء الاصطناعي</h3>
+        <p><strong>الأستاذ المستضاف:</strong> د. مرزوق فاتح (أستاذ محاضر قسم «أ» — قسم علوم التسيير، كلية العلوم الاقتصادية والتجارية وعلوم التسيير، جامعة محمد بوضياف بالمسيلة).</p>
+        <p><strong>البريد الإلكتروني:</strong> fetah.merzoug@univ-msila.dz | <strong>الهاتف:</strong> 0698 62 11 10</p>
+        <p><strong>أيام الاستقبال:</strong> الاثنين والأربعاء من كل أسبوع.</p>
+      </div>
+
       <div class="row">
         <button type="button" onclick="runSelfDiagnostic()">فحص جاهزية المنصة محلياً</button>
       </div>
@@ -307,54 +372,6 @@
   </div>
 
   <script>
-    const FACULTIES = [
-      {
-        name: "كلية العلوم",
-        desc: "تخصصات العلوم الطبيعية، الفيزياء، الكيمياء، وعلوم الحياة.",
-        details: "تضم أقسام علوم المادة، علوم الطبيعة والحياة، وتوفر تكويناً أكاديمياً في الليسانس والماستر والدكتوراه."
-      },
-      {
-        name: "كلية التكنولوجيا",
-        desc: "الهندسة المدنية، الميكانيكية، الكهربائية، وهندسة الطرائق.",
-        details: "تشمل تخصصات الهندسة والتقنيات التطبيقية والمخبرية بجامعة محمد بوضياف – المسيلة."
-      },
-      {
-        name: "كلية الرياضيات والإعلام الآلي",
-        desc: "علوم الحاسوب، الذكاء الاصطناعي، والرياضيات التطبيقية.",
-        details: "تضم أقسام الإعلام الآلي والرياضيات وتكوّن الطلبة في البرمجة والأنظمة والخوارزميات."
-      },
-      {
-        name: "كلية العلوم الاقتصادية والتجارية وعلوم التسيير",
-        desc: "الاقتصاد، المحاسبة، المالية، التسويق، وإدارة الأعمال.",
-        details: "تشمل مسارات الليسانس والماستر في علوم التسيير والعلوم التجارية والاقتصادية."
-      },
-      {
-        name: "كلية الحقوق والعلوم السياسية",
-        desc: "القانون العام، القانون الخاص، والعلاقات الدولية.",
-        details: "تهتم بالتكوين القانوني والسياسي والإداري على مستوى الجامعة."
-      },
-      {
-        name: "كلية الآداب واللغات",
-        desc: "الأدب العربي، اللغة الفرنسية، الإنجليزية، والترجمة.",
-        details: "تضم أقسام اللغات الأجنبية والأدب العربي وتوفر تكويناً لغوياً وأدبياً."
-      },
-      {
-        name: "كلية العلوم الإنسانية والاجتماعية",
-        desc: "علم النفس، علم الاجتماع، التاريخ، والإعلام والاتصال.",
-        details: "تضم تخصصات الدراسات الإنسانية والاجتماعية والإعلامية والتربوية."
-      },
-      {
-        name: "معهد علوم وتقنيات النشاطات البدنية والرياضية",
-        desc: "التدريب الرياضي، التربية البدنية، والإدارة الرياضية.",
-        details: "يركز على التكوين النظري والتطبيقي في مجالات الرياضة والنشاط البدني."
-      },
-      {
-        name: "معهد إدارة الحضارات / التسيير التقني الحضري",
-        desc: "التعمير، تسيير المدن، والهندسة الحضرية.",
-        details: "يتخصص في التخطيط الحضري وتسيير المدن والتقنيات المرتبطة بها."
-      }
-    ];
-
     const memoryFallback = {};
     const safeStorage = {
       available: false,
@@ -382,7 +399,8 @@
     const KEYS = {
       tasks: "unispace_tasks_v1",
       grades: "unispace_grades_v1",
-      notes: "unispace_notes_v1"
+      notes: "unispace_notes_v1",
+      library: "unispace_library_v1"
     };
 
     function loadJson(key, fallback) {
@@ -393,16 +411,45 @@
 
     let tasks = loadJson(KEYS.tasks, []);
     let grades = loadJson(KEYS.grades, []);
+    let libraryItems = loadJson(KEYS.library, []);
 
-    function renderFaculties() {
-      const grid = document.getElementById("facultiesGrid");
-      grid.innerHTML = FACULTIES.map((f, i) => `
-        <div class="card">
-          <h3>${i + 1}. ${f.name}</h3>
-          <p>${f.desc}</p>
-          <button type="button" class="secondary" onclick="openInfoModal('${f.name.replace(/'/g, "\\'")}', '${f.details.replace(/'/g, "\\'")}')">عرض التفاصيل</button>
-        </div>
+    function renderLibrary() {
+      const list = document.getElementById("libraryList");
+      if (!list) return;
+      list.innerHTML = libraryItems.map((item, idx) => `
+        <li>
+          <div>
+            <strong>${escapeHtml(item.title)}</strong>
+            ${item.course ? `<div style="font-size:.84rem; color:var(--muted);">المقياس: ${escapeHtml(item.course)}</div>` : ""}
+            ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" style="font-size:.85rem; color:var(--plum-dark);">فتح الملف / الرابط</a>` : ""}
+          </div>
+          <button type="button" class="secondary" onclick="removeLibraryItem(${idx})">حذف</button>
+        </li>
       `).join("");
+    }
+
+    function addLibraryItem() {
+      const titleEl = document.getElementById("libTitleInput");
+      const courseEl = document.getElementById("libCourseInput");
+      const urlEl = document.getElementById("libLinkInput");
+      const title = titleEl.value.trim();
+      const course = courseEl.value.trim();
+      const rawUrl = urlEl.value.trim();
+      if (!title) return;
+      const safeUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : "";
+      libraryItems.push({ title, course, url: safeUrl });
+      safeStorage.set(KEYS.library, JSON.stringify(libraryItems));
+      titleEl.value = "";
+      courseEl.value = "";
+      urlEl.value = "";
+      renderLibrary();
+      document.getElementById("libraryStatus").textContent = "تمت إضافة الملخص/المحاضرة محلياً.";
+    }
+
+    function removeLibraryItem(idx) {
+      libraryItems.splice(idx, 1);
+      safeStorage.set(KEYS.library, JSON.stringify(libraryItems));
+      renderLibrary();
     }
 
     function renderTasks() {
@@ -484,6 +531,7 @@
         exportedAt: new Date().toISOString(),
         tasks,
         grades,
+        library: libraryItems,
         notes: document.getElementById("notesArea").value
       }, null, 2);
       const box = document.getElementById("restoreBox");
@@ -505,13 +553,16 @@
         const data = JSON.parse(document.getElementById("backupText").value);
         tasks = Array.isArray(data.tasks) ? data.tasks : [];
         grades = Array.isArray(data.grades) ? data.grades : [];
+        libraryItems = Array.isArray(data.library) ? data.library : [];
         const notes = typeof data.notes === "string" ? data.notes : "";
         safeStorage.set(KEYS.tasks, JSON.stringify(tasks));
         safeStorage.set(KEYS.grades, JSON.stringify(grades));
+        safeStorage.set(KEYS.library, JSON.stringify(libraryItems));
         safeStorage.set(KEYS.notes, notes);
         document.getElementById("notesArea").value = notes;
         renderTasks();
         renderGrades();
+        renderLibrary();
         setStatus("تمت استعادة البيانات بنجاح.");
       } catch (_) {
         setStatus("صيغة النسخة الاحتياطية غير صالحة.");
@@ -551,4 +602,44 @@
       const closeBtn = document.createElement("button");
       closeBtn.type = "button";
       closeBtn.textContent = "إغلاق";
-      closeBtn.onclick = () => document.getElementById("modalBackdrop")
+      closeBtn.onclick = () => document.getElementById("modalBackdrop").classList.remove("open");
+      actions.appendChild(closeBtn);
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal(e) {
+      if (e.target.id === "modalBackdrop") {
+        e.currentTarget.classList.remove("open");
+      }
+    }
+
+    function runSelfDiagnostic() {
+      safeStorage.get("__diag_probe__");
+      const count = document.querySelectorAll(".faculty-card").length;
+      const diag = document.getElementById("diagBox");
+      diag.style.display = "block";
+      diag.textContent = [
+        `الكليات الظاهرة: ${count} / 9`,
+        `عناصر المكتبة المحفوظة: ${libraryItems.length}`,
+        `حالة التخزين: ${safeStorage.available ? "localStorage نشط" : "غلاف الذاكرة الاحتياطية نشط"}`,
+        `عدد المهام المحفوظة: ${tasks.length}`,
+        `عدد المواد في الحاسبة: ${grades.length}`,
+        `الاتجاه: ${document.documentElement.dir}`
+      ].join("\n");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("notesArea").value = safeStorage.get(KEYS.notes) || "";
+    renderTasks();
+    renderGrades();
+    renderLibrary();
+  </script>
+</body>
+</html>
