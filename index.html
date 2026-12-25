@@ -98,7 +98,7 @@
       align-items: center;
       gap: 6px;
     }
-    button.secondary { background: var(--plum-soft); color: var(--plum-dark); }
+    button.secondary, .btn.secondary { background: var(--plum-soft); color: var(--plum-dark); }
     button.rose { background: var(--rose); color: #fff; }
     input, textarea, select {
       width: 100%;
@@ -190,9 +190,24 @@
           <a class="btn secondary" href="https://progres.mesrs.dz/" target="_blank" rel="noopener">زيارة PROGRES</a>
         </div>
         <div class="card">
-          <h3>الخدمات الجامعية</h3>
-          <p>روابط إرشادية سريعة للطلبة الجدد والقدامى.</p>
-          <button type="button" class="secondary" onclick="openInfoModal('الخدمات الجامعية', 'تُعرض هنا الروابط الإرشادية المتاحة للطلبة دون تخزين بيانات شخصية على المنصة.')">تفاصيل</button>
+          <h3>منصة الإيواء والمنحة (ONOU)</h3>
+          <p>تقديم ومتابعة طلبات الإيواء والمنحة الجامعية.</p>
+          <a class="btn secondary" href="https://progres.mesrs.dz/webonou" target="_blank" rel="noopener">دخول ONOU</a>
+        </div>
+        <div class="card">
+          <h3>الدفع الإلكتروني (Epaiement)</h3>
+          <p>تسديد حقوق التسجيل والإيواء والنقل بالبطاقة الذهبية.</p>
+          <a class="btn secondary" href="https://progres.mesrs.dz/epaiement/epaiementI.xhtml" target="_blank" rel="noopener">بوابة الدفع</a>
+        </div>
+        <div class="card">
+          <h3>الموقع الرسمي للجامعة</h3>
+          <p>الإعلانات الرسمية، السكن، الإطعام، وأخبار جامعة المسيلة.</p>
+          <a class="btn secondary" href="https://www.univ-msila.dz/" target="_blank" rel="noopener">زيارة univ-msila</a>
+        </div>
+        <div class="card">
+          <h3>البريد الجامعي والإرشاد</h3>
+          <p>معلومات التواصل الجامعي وخدمات الطلبة الجدد والقدامى.</p>
+          <button type="button" class="secondary" onclick="openInfoModal('البريد الجامعي والخدمات', 'تُستخرج بيانات البريد الجامعي والخدمات الإضافية من مصلحة الإعلام الآلي بالكلية أو عبر الموقع الرسمي للجامعة.')">تفاصيل</button>
         </div>
       </div>
     </section>
@@ -205,6 +220,23 @@
     <section id="library">
       <h2>المكتبة والملخصات</h2>
       <p>نقطة وصول تنظيمية للمراجع والملفات الدراسية الخاصة بالطلبة.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>دليل المراجع والكتب</h3>
+          <p>تنظيم الكتب الجامعية والمصادر الأكاديمية حسب التخصص.</p>
+          <button type="button" class="secondary" onclick="openInfoModal('دليل المراجع', 'يمكنك استخدام قسم الملاحظات أدناه لحفظ روابط المراجع والكتب الخاصة بمقاييسك الدراسية.')">تفاصيل</button>
+        </div>
+        <div class="card">
+          <h3>الملخصات والمحاضرات</h3>
+          <p>مساحة لتجميع روابط ملفات PDF وملخصات الدروس والأعمال الموجهة.</p>
+          <button type="button" class="secondary" onclick="openInfoModal('الملخصات والمحاضرات', 'احفظي أهم المحاضرات والملخصات محلياً عبر منصة Moodle أو أدرجي روابطها في ملاحظاتك لتسهل العودة إليها.')">تفاصيل</button>
+        </div>
+        <div class="card">
+          <h3>المستودع الرقمي والمنصات</h3>
+          <p>الوصول إلى المصادر الرقمية الرسمية ومذكرات التخرج.</p>
+          <a class="btn secondary" href="https://www.univ-msila.dz/" target="_blank" rel="noopener">بوابة الجامعة</a>
+        </div>
+      </div>
     </section>
 
     <section id="tools">
@@ -276,15 +308,51 @@
 
   <script>
     const FACULTIES = [
-      "كلية العلوم",
-      "كلية التكنولوجيا",
-      "كلية الرياضيات والإعلام الآلي",
-      "كلية العلوم الاقتصادية والتجارية وعلوم التسيير",
-      "كلية الحقوق والعلوم السياسية",
-      "كلية الآداب واللغات",
-      "كلية العلوم الإنسانية والاجتماعية",
-      "معهد علوم وتقنيات النشاطات البدنية والرياضية",
-      "معهد إدارة الحضارات / التسيير التقني الحضري"
+      {
+        name: "كلية العلوم",
+        desc: "تخصصات العلوم الطبيعية، الفيزياء، الكيمياء، وعلوم الحياة.",
+        details: "تضم أقسام علوم المادة، علوم الطبيعة والحياة، وتوفر تكويناً أكاديمياً في الليسانس والماستر والدكتوراه."
+      },
+      {
+        name: "كلية التكنولوجيا",
+        desc: "الهندسة المدنية، الميكانيكية، الكهربائية، وهندسة الطرائق.",
+        details: "تشمل تخصصات الهندسة والتقنيات التطبيقية والمخبرية بجامعة محمد بوضياف – المسيلة."
+      },
+      {
+        name: "كلية الرياضيات والإعلام الآلي",
+        desc: "علوم الحاسوب، الذكاء الاصطناعي، والرياضيات التطبيقية.",
+        details: "تضم أقسام الإعلام الآلي والرياضيات وتكوّن الطلبة في البرمجة والأنظمة والخوارزميات."
+      },
+      {
+        name: "كلية العلوم الاقتصادية والتجارية وعلوم التسيير",
+        desc: "الاقتصاد، المحاسبة، المالية، التسويق، وإدارة الأعمال.",
+        details: "تشمل مسارات الليسانس والماستر في علوم التسيير والعلوم التجارية والاقتصادية."
+      },
+      {
+        name: "كلية الحقوق والعلوم السياسية",
+        desc: "القانون العام، القانون الخاص، والعلاقات الدولية.",
+        details: "تهتم بالتكوين القانوني والسياسي والإداري على مستوى الجامعة."
+      },
+      {
+        name: "كلية الآداب واللغات",
+        desc: "الأدب العربي، اللغة الفرنسية، الإنجليزية، والترجمة.",
+        details: "تضم أقسام اللغات الأجنبية والأدب العربي وتوفر تكويناً لغوياً وأدبياً."
+      },
+      {
+        name: "كلية العلوم الإنسانية والاجتماعية",
+        desc: "علم النفس، علم الاجتماع، التاريخ، والإعلام والاتصال.",
+        details: "تضم تخصصات الدراسات الإنسانية والاجتماعية والإعلامية والتربوية."
+      },
+      {
+        name: "معهد علوم وتقنيات النشاطات البدنية والرياضية",
+        desc: "التدريب الرياضي، التربية البدنية، والإدارة الرياضية.",
+        details: "يركز على التكوين النظري والتطبيقي في مجالات الرياضة والنشاط البدني."
+      },
+      {
+        name: "معهد إدارة الحضارات / التسيير التقني الحضري",
+        desc: "التعمير، تسيير المدن، والهندسة الحضرية.",
+        details: "يتخصص في التخطيط الحضري وتسيير المدن والتقنيات المرتبطة بها."
+      }
     ];
 
     const memoryFallback = {};
@@ -328,11 +396,11 @@
 
     function renderFaculties() {
       const grid = document.getElementById("facultiesGrid");
-      grid.innerHTML = FACULTIES.map((name, i) => `
+      grid.innerHTML = FACULTIES.map((f, i) => `
         <div class="card">
-          <h3>${i + 1}. ${name}</h3>
-          <p>بطاقة تعريفية ضمن دليل الكليات والمعاهد.</p>
-          <button type="button" class="secondary" onclick="openInfoModal('${name.replace(/'/g, "\\'")}', 'معلومة تعريفية محلية ضمن النسخة الثابتة للمنصة.')">عرض التفاصيل</button>
+          <h3>${i + 1}. ${f.name}</h3>
+          <p>${f.desc}</p>
+          <button type="button" class="secondary" onclick="openInfoModal('${f.name.replace(/'/g, "\\'")}', '${f.details.replace(/'/g, "\\'")}')">عرض التفاصيل</button>
         </div>
       `).join("");
     }
@@ -483,42 +551,4 @@
       const closeBtn = document.createElement("button");
       closeBtn.type = "button";
       closeBtn.textContent = "إغلاق";
-      closeBtn.onclick = () => document.getElementById("modalBackdrop").classList.remove("open");
-      actions.appendChild(closeBtn);
-      document.getElementById("modalBackdrop").classList.add("open");
-    }
-
-    function closeModal(e) {
-      if (e.target.id === "modalBackdrop") {
-        e.currentTarget.classList.remove("open");
-      }
-    }
-
-    function runSelfDiagnostic() {
-      safeStorage.get("__diag_probe__");
-      const diag = document.getElementById("diagBox");
-      diag.style.display = "block";
-      diag.textContent = [
-        `الكليات المسجلة: ${FACULTIES.length} / 9`,
-        `حالة التخزين: ${safeStorage.available ? "localStorage نشط" : "غلاف الذاكرة الاحتياطية نشط"}`,
-        `عدد المهام المحفوظة: ${tasks.length}`,
-        `عدد المواد في الحاسبة: ${grades.length}`,
-        `الاتجاه: ${document.documentElement.dir}`
-      ].join("\n");
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    document.getElementById("notesArea").value = safeStorage.get(KEYS.notes) || "";
-    renderFaculties();
-    renderTasks();
-    renderGrades();
-  </script>
-</body>
-</html>
+      closeBtn.onclick = () => document.getElementById("modalBackdrop")
